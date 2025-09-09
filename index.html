@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="container">
+        <!-- Authentication Section -->
+        <div class="auth-container" id="authSection">
+            <div class="card">
+                <div id="loginForm">
+                    <h1>🎮 Rock Paper Scissors</h1>
+                    <h2>Login</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginUsername">Username</label>
+                            <input type="text" id="loginUsername" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <div id="loginError" class="error"></div>
+                        <button type="submit" class="btn">Login</button>
+                    </form>
+                    <div class="toggle-form">
+                        <p>Don't have an account? <a href="#" onclick="toggleAuthForm()">Sign up</a></p>
+                    </div>
+                </div>
+
+                <div id="signupForm" style="display: none;">
+                    <h1>🎮 Rock Paper Scissors</h1>
+                    <h2>Sign Up</h2>
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label for="signupUsername">Username</label>
+                            <input type="text" id="signupUsername" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" required minlength="4">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Confirm Password</label>
+                            <input type="password" id="confirmPassword" required>
+                        </div>
+                        <div id="signupError" class="error"></div>
+                        <div id="signupSuccess" class="success"></div>
+                        <button type="submit" class="btn">Sign Up</button>
+                    </form>
+                    <div class="toggle-form">
+                        <p>Already have an account? <a href="#" onclick="toggleAuthForm()">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Section -->
+        <div class="game-container" id="gameSection">
+            <div class="card">
+                <div class="game-header">
+                    <div class="user-info">
+                        <span class="username" id="displayUsername"></span>
+                        <button class="btn btn-small btn-secondary" onclick="showLeaderboard()">🏆 Leaderboard</button>
+                    </div>
+                    <div>
+                        <button class="btn btn-small btn-secondary" onclick="resetStats()">Reset Stats</button>
+                        <button class="btn btn-small" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+
+                <div class="game-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="wins">0</div>
+                        <div class="stat-label">Wins</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="losses">0</div>
+                        <div class="stat-label">Losses</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="draws">0</div>
+                        <div class="stat-label">Draws</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="winRate">0%</div>
+                        <div class="stat-label">Win Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="streak">0</div>
+                        <div class="stat-label">Current Streak</div>
+                    </div>
+                </div>
+
+                <div class="game-area">
+                    <h2>Choose Your Weapon!</h2>
+                    <div class="choices">
+                        <button class="choice-btn" onclick="play('rock')" data-choice="rock">✊</button>
+                        <button class="choice-btn" onclick="play('paper')" data-choice="paper">✋</button>
+                        <button class="choice-btn" onclick="play('scissors')" data-choice="scissors">✌️</button>
+                    </div>
+                </div>
+
+                <div class="battle-area" id="battleArea">
+                    <div class="battle-choices">
+                        <div class="battle-choice">
+                            <h3>You</h3>
+                            <div class="battle-choice-icon" id="playerChoiceDisplay"></div>
+                        </div>
+                        <div class="battle-vs">VS</div>
+                        <div class="battle-choice">
+                            <h3>AI</h3>
+                            <div class="battle-choice-icon" id="aiChoiceDisplay"></div>
+                        </div>
+                    </div>
+                    <div class="result" id="resultDisplay"></div>
+                </div>
+
+                <div class="history">
+                    <h3>Match History</h3>
+                    <div id="historyList"></div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Modal -->
+            <div class="card" id="leaderboardSection" style="display: none; margin-top: 20px;">
+                <h2>🏆 Leaderboard</h2>
+                <div id="leaderboardList"></div>
+                <button class="btn btn-secondary" onclick="hideLeaderboard()" style="margin-top: 20px;">Close</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
